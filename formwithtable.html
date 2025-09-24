@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form with Table</title>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    <form action="submit_form" method="post">
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <td><label for="name">Name:</label></td>
+                <td><input type="text" id="name" name="name"></td>
+            </tr>
+
+            <tr>
+                <td><label for="email">Email:</label></td>
+                <td><input type="email" id="email" name="email"></td>
+            </tr>
+
+            <tr>
+                <td>Branch:</td>
+                <td>
+                    <input type="radio" id="cse" name="branch" value="CSE">
+                    <label for="cse">CSE</label><br>
+
+                    <input type="radio" id="ece" name="branch" value="ECE">
+                    <label for="ece">ECE</label><br>
+
+                    <input type="radio" id="me" name="branch" value="ME">
+                    <label for="me">ME</label><br>
+
+                    <input type="radio" id="it" name="branch" value="IT">
+                    <label for="it">IT</label><br>
+
+                    <input type="radio" id="ce" name="branch" value="CE">
+                    <label for="ce">CE</label><br>
+
+                    <input type="radio" id="ds" name="branch" value="DS">
+                    <label for="ds">DS</label><br>
+
+                    <input type="radio" id="aiml" name="branch" value="AIML">
+                    <label for="aiml">AIML</label>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="dob">Date of Birth:</label></td>
+                <td><input type="date" id="dob" name="dob" required></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" style="text-align:center;">
+                    <input type="reset" value="Reset">
+                    <input type="submit" value="Submit">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

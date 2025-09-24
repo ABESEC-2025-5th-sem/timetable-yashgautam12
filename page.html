@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ShopClone – Storefront (HTML + CSS)</title>
+<style>
+  /* ====== Base & Theme ====== */
+  :root{
+    --bg:#e3e6e6;
+    --ink:#111;
+    --ink-soft:#232f3e;
+    --brand:#ff9900;
+    --brand-dark:#f08804;
+    --panel:#fff;
+    --muted:#555;
+    --link:#007185;
+    --card:#f8f9fa;
+    --shadow: 0 4px 18px rgba(0,0,0,.08);
+    --radius:12px;
+    --radius-sm:8px;
+    --max: 1400px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--link);text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+
+  /* ====== Header (Top Bar) ====== */
+  .header{
+    background:#131921; color:#fff;
+  }
+  .header__inner{
+    max-width:var(--max); margin:0 auto; padding:10px 16px; display:grid; grid-template-columns: 170px 1fr 360px auto; gap:12px; align-items:center;
+  }
+  .logo{
+    font-weight:800; font-size:1.2rem; letter-spacing:.3px; display:flex; align-items:center; gap:8px;
+  }
+  .logo-badge{background:var(--brand); color:#111; padding:2px 6px; border-radius:6px; font-weight:900}
+  .deliver{
+    display:flex; align-items:center; gap:8px; color:#cbd5e1; font-size:.9rem;
+  }
+  .deliver .pin{width:18px;height:18px;border-radius:50%; background:var(--brand); display:inline-block}
+  .search{
+    display:grid; grid-template-columns: 140px 1fr 54px; overflow:hidden; border-radius:8px;
+  }
+  .search select{border:none; padding:10px; background:#e5e7eb}
+  .search input{border:none; padding:12px 10px}
+  .search button{border:none; background:var(--brand); cursor:pointer; display:grid; place-items:center; font-weight:700}
+  .nav-quick{display:flex; gap:20px; justify-content:flex-end; font-size:.92rem}
+  .nav-quick .item{color:#fff}
+  .nav-quick .cart{font-weight:800}
+
+  /* ====== Subnav ====== */
+  .subnav{
+    background:#232f3e; color:#e5e7eb; font-size:.95rem;
+  }
+  .subnav__inner{
+    max-width:var(--max); margin:0 auto; padding:10px 16px; display:flex; flex-wrap:wrap; gap:18px;
+  }
+  .pill{padding:6px 10px; border-radius:6px; cursor:pointer}
+  .pill:hover{background:#2f3e51}
+
+  /* ====== Hero ====== */
+  .hero{
+    max-width:var(--max); margin:12px auto; padding:0 16px;
+  }
+  .hero__banner{
+    position:relative; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+    background:#000;
+  }
+  .hero__banner img{width:100%; height:360px; object-fit:cover; opacity:.88}
+  .hero__text{
+    position:absolute; inset:auto 24px 24px 24px; background:rgba(255,255,255,.93);
+    padding:16px; border-radius:10px; max-width:520px;
+  }
+  .hero__text h2{margin:0 0 6px}
+  .hero__text p{margin:0 0 10px; color:var(--muted)}
+  .btn{display:inline-block; padding:10px 14px; border-radius:8px; background:var(--brand); color:#111; font-weight:700}
+  .btn:hover{background:var(--brand-dark)}
+
+  /* ====== Product Sections ====== */
+  .sections{max-width:var(--max); margin:20px auto; padding:0 16px; display:grid; gap:16px}
+  .grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;
+  }
+  .card{
+    background:var(--panel); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .card__body{padding:12px 14px}
+  .card h3{margin:6px 0 6px; font-size:1rem}
+  .price{font-weight:800}
+  .muted{color:var(--muted); font-size:.9rem}
+  .thumb{background:var(--card); height:200px; display:grid; place-items:center}
+  .thumb img{width:100%; height:100%; object-fit:cover}
+  .buy{display:flex; gap:10px; margin-top:10px}
+  .buy .btn{flex:1; text-align:center}
+
+  /* ====== Footer ====== */
+  .footer{
+    margin-top:30px; background:#131921; color:#fff;
+  }
+  .footer__inner{
+    max-width:var(--max); margin:0 auto; padding:24px 16px; display:grid; grid-template-columns: repeat(4, 1fr); gap:20px;
+  }
+  .footer h4{margin:0 0 10px}
+  .footer a{color:#cbd5e1; display:block; margin:6px 0}
+  .footbar{background:#0f172a; color:#cbd5e1; text-align:center; padding:10px; font-size:.9rem}
+
+  /* ====== Responsive ====== */
+  @media (max-width:1100px){
+    .header__inner{grid-template-columns: 140px 1fr 260px auto}
+    .grid{grid-template-columns: repeat(3, 1fr)}
+  }
+  @media (max-width:800px){
+    .header__inner{grid-template-columns: 1fr; gap:10px}
+    .deliver{display:none}
+    .nav-quick{justify-content:flex-start; gap:12px}
+    .grid{grid-template-columns: repeat(2, 1fr)}
+    .hero__banner img{height:300px}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns: 1fr}
+    .hero__banner img{height:240px}
+    .hero__text{inset:auto 12px 12px 12px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="logo"><span class="logo-badge">Shop</span> Clone</div>
+      <div class="deliver"><span class="pin"></span> Deliver to <strong>&nbsp;Your Location</strong></div>
+
+      <form class="search" role="search">
+        <select aria-label="Category">
+          <option>All</option>
+          <option>Electronics</option>
+          <option>Fashion</option>
+          <option>Home</option>
+          <option>Books</option>
+        </select>
+        <input type="search" placeholder="Search products, brands and more…" aria-label="Search" />
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="nav-quick">
+        <a class="item" href="#">Hello, sign in</a>
+        <a class="item" href="#">Returns & Orders</a>
+        <a class="item cart" href="#">🛒 Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Subnav ===== -->
+  <div class="subnav">
+    <div class="subnav__inner">
+      <span class="pill">Today's Deals</span>
+      <span class="pill">Mobiles</span>
+      <span class="pill">Fashion</span>
+      <span class="pill">Home</span>
+      <span class="pill">Appliances</span>
+      <span class="pill">Beauty</span>
+      <span class="pill">Books</span>
+      <span class="pill">Toys</span>
+    </div>
+  </div>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero__banner">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1600&auto=format&fit=crop" alt="Hero banner placeholder" />
+      <div class="hero__text">
+        <h2>Big Savings Week</h2>
+        <p>Discover top deals across electronics, fashion, home & more. Limited time offers.</p>
+        <a class="btn" href="#">Shop deals</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Product Sections ===== -->
+  <main class="sections">
+    <section>
+      <h2>Recommended for you</h2>
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?q=80&w=1200&auto=format&fit=crop" alt="Headphones" />
+          </div>
+          <div class="card__body">
+            <h3>Wireless Headphones</h3>
+            <div class="muted">Over-ear · 30h battery</div>
+            <div class="price">₹2,999</div>
+            <div class="buy">
+              <a class="btn" href="#">Add to Cart</a>
+              <a class="btn" href="#" style="background:#ffd814;">Buy Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop" alt="Sneakers" />
+          </div>
+          <div class="card__body">
+            <h3>Everyday Sneakers</h3>
+            <div class="muted">Lightweight · Unisex</div>
+            <div class="price">₹1,799</div>
+            <div class="buy">
+              <a class="btn" href="#">Add to Cart</a>
+              <a class="btn" href="#" style="background:#ffd814;">Buy Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?q=80&w=1200&auto=format&fit=crop" alt="Backpack" />
+          </div>
+          <div class="card__body">
+            <h3>Travel Backpack</h3>
+            <div class="muted">20L · Water resistant</div>
+            <div class="price">₹1,299</div>
+            <div class="buy">
+              <a class="btn" href="#">Add to Cart</a>
+              <a class="btn" href="#" style="background:#ffd814;">Buy Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1585386959984-a41552231658?q=80&w=1200&auto=format&fit=crop" alt="Smartwatch" />
+          </div>
+          <div class="card__body">
+            <h3>Smartwatch</h3>
+            <div class="muted">Heart rate · GPS</div>
+            <div class="price">₹2,499</div>
+            <div class="buy">
+              <a class="btn" href="#">Add to Cart</a>
+              <a class="btn" href="#" style="background:#ffd814;">Buy Now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Top picks in electronics</h2>
+      <div class="grid">
+        <!-- Repeatable cards -->
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Laptop" /></div>
+          <div class="card__body">
+            <h3>Thin & Light Laptop</h3>
+            <div class="muted">8GB · 512GB SSD</div>
+            <div class="price">₹44,990</div>
+            <div class="buy"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#" style="background:#ffd814;">Buy Now</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1602020317435-56c0a4cc1d8a?q=80&w=1200&auto=format&fit=crop" alt="Camera" /></div>
+          <div class="card__body">
+            <h3>Mirrorless Camera</h3>
+            <div class="muted">24MP · 4K Video</div>
+            <div class="price">₹59,990</div>
+            <div class="buy"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#" style="background:#ffd814;">Buy Now</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=1200&auto=format&fit=crop" alt="Earbuds" /></div>
+          <div class="card__body">
+            <h3>True Wireless Earbuds</h3>
+            <div class="muted">ANC · 28h playtime</div>
+            <div class="price">₹1,999</div>
+            <div class="buy"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#" style="background:#ffd814;">Buy Now</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1200&auto=format&fit=crop" alt="Phone" /></div>
+          <div class="card__body">
+            <h3>Smartphone</h3>
+            <div class="muted">AMOLED · 5G</div>
+            <div class="price">₹24,990</div>
+            <div class="buy"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#" style="background:#ffd814;">Buy Now</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <h4>Get to Know Us</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div>
+        <h4>Make Money</h4>
+        <a href="#">Sell Products</a>
+        <a href="#">Affiliate Program</a>
+        <a href="#">Advertise</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#">Payments</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="footbar">© 2025 ShopClone. Demo UI for learning (not affiliated).</div>
+  </footer>
+
+</body>
+</html>
